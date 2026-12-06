@@ -1,0 +1,52 @@
+spawn_host HUB 90
+spawn_host ALPHA 80
+spawn_host BETA 70
+spawn_host GAMMA 60
+spawn_host DELTA 50
+spawn_host RELAY_1 95
+spawn_host VAULT 99
+spawn_host LOWSEC 10
+spawn_host ISLAND 40
+spawn_host ORPHAN_1 30
+spawn_host ORPHAN_2 30
+spawn_host hub 50
+spawn_host HUB 90
+scan_connectivity
+link_backdoor HUB ALPHA 20 300 0
+link_backdoor ALPHA BETA 20 300 0
+link_backdoor BETA GAMMA 20 300 0
+link_backdoor GAMMA VAULT 20 300 0
+link_backdoor HUB RELAY_1 50 500 0
+link_backdoor RELAY_1 VAULT 50 500 0
+link_backdoor GAMMA DELTA 15 250 0
+link_backdoor HUB LOWSEC 5 500 0
+link_backdoor LOWSEC VAULT 5 500 50
+link_backdoor ORPHAN_1 ORPHAN_2 10 100 0
+link_backdoor HUB HUB 10 100 0
+link_backdoor HUB NOPE 10 100 0
+link_backdoor HUB ALPHA 99 999 0
+scan_connectivity
+oracle_report
+trace_route HUB VAULT 0 0
+trace_route HUB LOWSEC 0 0
+trace_route HUB VAULT 400 0
+trace_route HUB VAULT 0 20
+trace_route HUB HUB 0 0
+trace_route HUB ORPHAN_1 0 0
+trace_route HUB NOPE 0 0
+seal_backdoor HUB RELAY_1
+trace_route HUB VAULT 400 0
+scan_connectivity
+seal_backdoor HUB RELAY_1
+trace_route HUB VAULT 400 0
+simulate_breach BETA
+simulate_breach GAMMA
+simulate_breach ISLAND
+simulate_breach GAMMA DELTA
+simulate_breach ALPHA BETA
+simulate_breach ORPHAN_1 ORPHAN_2
+simulate_breach HUB NOPE
+simulate_breach ALPHA GAMMA
+seal_backdoor GAMMA DELTA
+scan_connectivity
+oracle_report
