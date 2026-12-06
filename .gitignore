@@ -4,3 +4,4 @@
 *.mov
 .idea/
 out/
+*.iml

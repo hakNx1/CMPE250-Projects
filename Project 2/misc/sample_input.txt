@@ -1,0 +1,66 @@
+register_customer alice
+register_customer bob
+register_customer alice
+register_freelancer sena paint 200 95 90 85 70 95
+register_freelancer eda paint 150 80 70 60 90 85
+register_freelancer mert paint 120 60 55 50 95 70
+register_freelancer kaan web_dev 180 90 60 75 50 80
+register_freelancer deniz juggling 100 50 50 50 50 50
+register_freelancer efe paint 130 80 70 60 90 120
+register_freelancer ayse paint 0 80 70 60 90 85
+query_freelancer sena
+query_customer alice
+request_job alice paint 3
+complete_and_rate sena 5
+query_freelancer sena
+query_customer alice
+blacklist alice sena
+request_job alice paint 2
+complete_and_rate eda 2
+query_freelancer eda
+unblacklist alice sena
+employ_freelancer bob mert
+employ_freelancer alice mert
+cancel_by_customer bob mert
+query_customer bob
+employ_freelancer bob mert
+cancel_by_freelancer mert
+query_freelancer mert
+change_service kaan graphic_design 220
+query_freelancer kaan
+simulate_month
+query_freelancer kaan
+employ_freelancer alice sena
+complete_and_rate sena 5
+employ_freelancer alice sena
+complete_and_rate sena 5
+employ_freelancer alice sena
+complete_and_rate sena 5
+employ_freelancer alice sena
+complete_and_rate sena 5
+employ_freelancer alice sena
+complete_and_rate sena 5
+query_freelancer sena
+query_customer alice
+simulate_month
+query_freelancer sena
+query_customer alice
+request_job alice paint 3
+complete_and_rate eda 5
+query_customer alice
+update_skill mert 85 80 75 95 90
+query_freelancer mert
+employ_freelancer bob mert
+cancel_by_freelancer mert
+employ_freelancer bob mert
+cancel_by_freelancer mert
+employ_freelancer bob mert
+cancel_by_freelancer mert
+employ_freelancer bob mert
+cancel_by_freelancer mert
+employ_freelancer bob mert
+cancel_by_freelancer mert
+query_freelancer mert
+request_job bob paint 5
+request_job bob plumbing 1
+query_customer bob
